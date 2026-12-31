@@ -1,0 +1,49 @@
+# Quick feedback for contributors. The check that decides is "Telusko checks" from the Telusko Community Bot;
+# this one runs the same rules. It never runs code from a pull request.
+name: checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the rules from the main branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Get gitleaks
+        env:
+          VERSION: 8.30.1
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" -o gitleaks.tar.gz
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_checksums.txt" -o sums.txt
+          grep "gitleaks_${VERSION}_linux_x64.tar.gz" sums.txt | sed 's/  .*/  gitleaks.tar.gz/' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/tools" && tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/tools" gitleaks
+      - name: Check the contribution
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          export GITLEAKS_BIN="$RUNNER_TEMP/tools/gitleaks"
+          cp -r base/.github "$RUNNER_TEMP/rules"
+          export LESSONS_FILE="$RUNNER_TEMP/rules/lessons.json"
+          cd base
+          git fetch -q origin "refs/pull/${PR_NUMBER}/head"
+          python -I "$RUNNER_TEMP/rules/scripts/check_pr.py" --git "$BASE_SHA" "$HEAD_SHA"
