@@ -1,1 +1,49 @@
-{ "lessons": [] }
+{
+  "lessons": [
+    {
+      "code": "1.4.1.2",
+      "folder": "1.4.1.2-guess-the-next-token",
+      "title": "Guess the Next Token: Example"
+    },
+    {
+      "code": "1.4.2",
+      "folder": "1.4.2-the-token-loop",
+      "title": "The Token Loop"
+    },
+    {
+      "code": "1.9.2",
+      "folder": "1.9.2-temperature",
+      "title": "Temperature"
+    },
+    {
+      "code": "1.12.2",
+      "folder": "1.12.2-calculation-with-code",
+      "title": "Calculation With Code"
+    },
+    {
+      "code": "2.1.1",
+      "folder": "2.1.1-prompt-that-works",
+      "title": "Prompt That Works"
+    },
+    {
+      "code": "2.3.3",
+      "folder": "2.3.3-heal-the-bots-mistakes",
+      "title": "Heal the Bot's Mistakes"
+    },
+    {
+      "code": "2.5.2",
+      "folder": "2.5.2-golden-cases",
+      "title": "Testing Prompts: Golden Cases and Regression"
+    },
+    {
+      "code": "2.6.2",
+      "folder": "2.6.2-prompt-injection-defences",
+      "title": "Prompt Injection Defences"
+    },
+    {
+      "code": "2.7.3",
+      "folder": "2.7.3-smart-data-extractor-guardrails",
+      "title": "Smart Data Extractor: Context and Guardrails"
+    }
+  ]
+}
