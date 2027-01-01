@@ -7,7 +7,7 @@ URL = "http://localhost:11434/api/chat"
 MODEL = "llama3.2:3b"
 PROMPT = "Write one short sentence that invites people to a tea shop in Pune."
 TEMPERATURES = (0, 0.7, 1, 1.5)
-RUNS = 5
+RUNS = 10
 
 
 def ask(temperature: float) -> str:
